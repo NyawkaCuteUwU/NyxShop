@@ -1,0 +1,57 @@
+[package]
+name = "nyxshop_bot"
+version = "2.0.0"
+edition = "2021"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+
+# Telegram Bot API (инлайн-кнопки)
+teloxide-fork = { version = "0.18", features = ["macros"] }
+
+# HTTP-сервер MiniApp: REST API + раздача собранного фронтенда.
+# Живёт в том же процессе, что и бот: на bothost.ru отдельный слот под Node
+# не нужен, а CORS при раздаче с одного origin не требуется.
+axum = "0.8"
+tower-http = { version = "0.6", features = ["cors", "trace", "fs"] }
+
+# База данных: SQLite (один файл, без внешнего сервера — отступление от ТЗ §2.2,
+# принято сознательно; деньги при этом целыми центами, см. migrations/0001_initial.sql)
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "sqlite", "chrono", "json", "migrate", "macros"] }
+
+# Сериализация
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Криптовалюта / вебхуки CryptoPay
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+
+# HTTP клиент для CryptoPay API
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# Десятичные числа для денег (ТЗ §6: NUMERIC, никаких float)
+rust_decimal = { version = "1", features = ["serde", "serde-str"] }
+
+# Даты и время
+chrono = { version = "0.4", features = ["serde"] }
+
+# Переменные окружения
+dotenvy = "0.15"
+
+# Логирование
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+zip = { version = "9.3.0", default-features = false, features = ["deflate"] }
+base64 = "0.23.1"
+aes-gcm = "0.11.1"
+getrandom = "0.4.3"
+grammers-client = "0.11.0"
+grammers-mtsender = "0.11.0"
+grammers-session = "0.11.0"
+
+# Тесты HTTP-слоя MiniApp: запросы к роутеру без сети и без Telegram.
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }

@@ -1,0 +1,11 @@
+[workspace]
+members = ["nyxshop_bot"]
+default-members = ["nyxshop_bot"]
+resolver = "2"
+
+# Профиль сборки обязан быть здесь: в манифесте участника workspace
+# [profile.release] игнорируется молча, и release собирался без LTO.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
