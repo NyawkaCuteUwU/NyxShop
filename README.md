@@ -41,7 +41,7 @@ frontend/         Mini App
 
 ## Запуск локально
 
-Нужны Rust 1.83+, Node 20+. PostgreSQL не нужен — база SQLite создаётся сама.
+Нужны Rust 1.98+, Node 20+. PostgreSQL не нужен — база SQLite создаётся сама.
 
 ```bash
 cp nyxshop_bot/.env.example nyxshop_bot/.env   # заполнить BOT_TOKEN и токены

@@ -25,7 +25,9 @@ COPY frontend/ ./
 RUN npm run build
 
 # --- Build stage ---
-FROM rust:1.83-slim AS builder
+# 1.98: зависимости (crypto-bigint и др.) требуют edition2024 (Cargo >= 1.85).
+# bookworm-вариант — чтобы glibc совпал с рантайм debian:bookworm-slim.
+FROM rust:1.98-slim-bookworm AS builder
 WORKDIR /src
 
 # Устанавливаем инструменты сборки
