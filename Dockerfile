@@ -30,9 +30,11 @@ RUN npm run build
 FROM rust:1.98-slim-bookworm AS builder
 WORKDIR /src
 
-# Устанавливаем инструменты сборки
+# Устанавливаем инструменты сборки. libssl-dev нужен openssl-sys: его тянет
+# native-tls из reqwest внутри teloxide-fork (на Linux native-tls = OpenSSL).
 RUN apt-get update && apt-get install -y --no-install-recommends \
     pkg-config \
+    libssl-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Копируем манифесты сначала для кэширования зависимостей.
@@ -52,9 +54,11 @@ RUN cargo build --release -p nyxshop_bot
 # --- Runtime stage ---
 FROM debian:bookworm-slim
 
-# Ставим сертификаты для HTTPS-запросов (CryptoPay API)
+# Сертификаты для HTTPS (CryptoPay API) и libssl3: бинарник линкуется
+# с OpenSSL динамически (native-tls из teloxide-fork), в slim-образе её нет.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
+    libssl3 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
