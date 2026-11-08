@@ -1,0 +1,38 @@
+# Секреты не上传 в контекст сборки и не попадают в слои образа.
+.env
+.env.*
+!.env.example
+*/.env
+*/.env.*
+
+# Чужие артефакты: Rust-бот собирается своим Dockerfile, его target/ и data/
+# здесь только раздувают контекст.
+target/
+nyxshop_bot/target/
+nyxshop_bot/data/
+node_modules/
+dist/
+frontend/node_modules/
+
+# Локальные базы, сессии и логи.
+*.db
+*.db-wal
+*.db-shm
+*.session
+*.session-journal
+*.log
+app.log
+logs/
+
+# Мусор истории и окружения.
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.git/
+.vscode/
+skills_archive/
+-p
+echo/
+ok/
