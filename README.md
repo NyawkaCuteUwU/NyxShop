@@ -37,7 +37,6 @@ nyxshop_bot/      бот + HTTP-сервер Mini App
 frontend/         Mini App
   src/pages/      ShopPage, OrdersPage, ProfilePage, AdminSection
   src/components/ UI-кит: Button, PurchaseSheet, StatusPill…
-backend/, app/, deploy/, alembic/  — архив прежних версий, в сборке не участвуют
 ```
 
 ## Запуск локально
@@ -81,6 +80,21 @@ docker build -f nyxshop_bot/Dockerfile .
 при старте сама). Переменные панели перекрывают `.env.
 
 Важно: SQLite + авто-скейлинг на Pro несовместимы — держать **один инстанс**.
+
+## Mini App в Telegram
+
+1. `@BotFather` → создай бота (`/newbot`), токен — в `BOT_TOKEN`.
+2. Задеплой контейнер, получи публичный **HTTPS**-адрес слота и пропиши его
+   в `WEBAPP_URL`. При старте бот сам ставит кнопку меню «Магазин»
+   (`setChatMenuButton`); по http Telegram кнопку не покажет.
+3. Хочешь прямую ссылку вида `t.me/<бот>/app` — в BotFather `/newapp`,
+   выбери бота и укажи тот же HTTPS-адрес (Main Mini App).
+4. Открой бота в Telegram → кнопка «Магазин» слева от поля ввода.
+   Каждый запрос API подписан `initData`, сервер проверяет HMAC — левый
+   браузер без Telegram получит 401.
+
+Для бесплатных тестов оплаты: токен от `@CryptoTestnetBot` и
+`CRYPTOPAY_API_URL=https://testnet-pay.crypt.bot/api` (деньги игрушечные).
 
 ## Оплата
 
