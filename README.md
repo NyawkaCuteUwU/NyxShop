@@ -29,11 +29,11 @@
 ```
 Cargo.toml        workspace: единственный участник — nyxshop_bot
 Cargo.lock        общий лок сборки (других локов быть не должно)
+Dockerfile        сборка под bothost.ru (контекст — корень репозитория)
 nyxshop_bot/      бот + HTTP-сервер Mini App
   src/web/        axum: router, initData-auth, REST API
   src/services/   заказы, платежи, склад, исполнители, поддержка…
   migrations/     схема SQLite (применяется автоматически)
-  Dockerfile      сборка под bothost.ru (контекст — корень репозитория)
 frontend/         Mini App
   src/pages/      ShopPage, OrdersPage, ProfilePage, AdminSection
   src/components/ UI-кит: Button, PurchaseSheet, StatusPill…
@@ -66,8 +66,8 @@ WEBAPP_DIR=frontend/dist cargo run -p nyxshop_bot
 Один слот: бот и Mini App в одном контейнере, SQLite на томе `/app/data`.
 
 ```bash
-# контекст сборки — КОРЕНЬ репозитория (нужен workspace Cargo.toml и frontend/):
-docker build -f nyxshop_bot/Dockerfile .
+# Dockerfile и контекст сборки — корень репозитория:
+docker build .
 ```
 
 Образ многостадийный: Node собирает `frontend/dist`, Rust собирает бинарник,
@@ -75,9 +75,10 @@ docker build -f nyxshop_bot/Dockerfile .
 (`WEBAPP_DIR` уже задан в образе), данные — в `/app/data`.
 
 В переменных панели/`.env`: `BOT_TOKEN`, `ADMIN_IDS`, `ADMIN_PASSWORD`,
-`CRYPTOPAY_API_TOKEN`, `DATABASE_URL=sqlite:///app/data/nyxshop.db?mode=rwc`,
+`CRYPTOPAY_API_TOKEN`, `FILE_ENCRYPTION_KEY` (32 байта base64:
+`openssl rand -base64 32`), `DATABASE_URL=sqlite:///app/data/nyxshop.db?mode=rwc`,
 `WEBAPP_URL=https://<домен слота>` (HTTPS обязателен — кнопка меню ставится
-при старте сама). Переменные панели перекрывают `.env.
+при старте сама). Переменные панели перекрывают `.env`.
 
 Важно: SQLite + авто-скейлинг на Pro несовместимы — держать **один инстанс**.
 

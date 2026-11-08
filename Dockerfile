@@ -6,9 +6,10 @@
 # на хостинге не нужен, и CORS не требуется — MiniApp и API живут
 # на одном origin.
 #
-# Контекст сборки — корень репозитория: здесь workspace Cargo.toml
-# и каталог frontend/. То есть:
-#   docker build -f nyxshop_bot/Dockerfile .
+# Dockerfile лежит в корне, контекст сборки — тоже корень: здесь
+# workspace Cargo.toml и каталог frontend/. Сборка обычной командой:
+#   docker build .
+# (bothost.ru находит корневой Dockerfile сам, путь указывать не нужно)
 # ============================================================
 
 # --- Статика MiniApp ---
